@@ -1,0 +1,94 @@
+### API de Tienda TUDAI - Pruebas
+
+### 1. Obtener documentación de la API
+GET http://localhost:3000/
+
+###
+
+### 2. Obtener todos los productos (debería estar vacío)
+GET http://localhost:3000/products
+
+###
+
+### 3. Crear un nuevo producto
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Laptop Gaming",
+  "price": 1299.99
+}
+
+###
+
+### 4. Crear otro producto
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Mouse Inalámbrico",
+  "price": 29.99
+}
+
+###
+
+### 5. Obtener todos los productos (ahora debería tener 2)
+GET http://localhost:3000/products
+
+###
+
+### 6. Obtener producto por ID
+GET http://localhost:3000/products/1
+
+###
+
+### 7. Actualizar un producto
+PUT http://localhost:3000/products/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Gaming Pro",
+  "price": 1499.99
+}
+
+###
+
+### 8. Eliminar un producto
+DELETE http://localhost:3000/products/2
+
+###
+
+### 9. Verificar que se eliminó
+GET http://localhost:3000/products
+
+###
+
+### 10. Probar validaciones - Producto sin nombre (debería dar error)
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "price": 100
+}
+
+###
+
+### 11. Probar validaciones - Precio negativo (debería dar error)
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Producto Inválido",
+  "price": -10
+}
+
+###
+
+### 12. Probar validaciones - Nombre muy corto (debería dar error)
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "AB",
+  "price": 50
+}
